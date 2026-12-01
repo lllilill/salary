@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>업무 성과와 역할 확대 · 연봉 제안</title>
+<style>
+:root {
+  --ink: #162d2a;
+  --muted: #64736d;
+  --green: #17614f;
+  --line: #dce4de;
+  --bg: #f6f8f5;
+  --page-gutter: clamp(16px, 4vw, 32px);
+  --section-space: clamp(28px, 4.5vw, 48px);
+  --grid-gap: clamp(12px, 2vw, 24px);
+  --card-padding: clamp(14px, 2vw, 24px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 'Malgun Gothic', sans-serif; }
+header { background: #fff; border-bottom: 1px solid var(--line); }
+.nav, main { max-width: 1160px; margin-inline: auto; padding-inline: var(--page-gutter); }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 14px; }
+.brand { margin: 0; font-size: clamp(17px, 2.6vw, 21px); line-height: 1.4; letter-spacing: -.04em; }
+h2, h3, h4, p { margin: 0; }
+h2 { font-size: clamp(24px, 3.3vw, 30px); line-height: 1.35; letter-spacing: -.04em; }
+h3 { font-size: 19px; line-height: 1.4; }
+.section { padding-block: var(--section-space); border-top: 1px solid var(--line); }
+main > .section:first-child { border-top: 0; }
+.sectionhead { margin-bottom: clamp(14px, 2vw, 22px); }
+.sectionhead .muted { margin-top: 4px; }
+.muted, .note { color: var(--muted); }
+.note { margin-top: 10px; font-size: 13px; }
+button, select { font: inherit; color: inherit; }
+button { border: 1px solid #cad6cd; border-radius: 8px; background: #fff; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+.printbtn { flex-shrink: 0; white-space: nowrap; }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #b1cfb9; outline-offset: 3px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; color: var(--muted); font-size: 13px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 10px; border-radius: 2px; }
+.own { background: var(--green); }
+.other { background: #aabbb0; }
+.partial { background: repeating-linear-gradient(135deg, #f4f7f4 0 4px, #dce5de 4px 6px); }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+.work-card { padding: var(--card-padding); border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.work-card p { margin-top: 4px; font-size: 13px; }
+.chart { display: grid; gap: 8px; margin-block: 14px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.bar-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 40px; align-items: center; gap: 6px; }
+.bar-row > span:last-child { text-align: right; }
+.track { display: flex; height: 10px; overflow: hidden; border-radius: 3px; background-color: #eef3ef; }
+.track i { width: var(--size); flex: none; }
+.tablewrap { min-width: 0; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 400; }
+tbody th { color: var(--ink); }
+td { white-space: nowrap; }
+.work-table { font-size: 13px; }
+.work-table th, .work-table td { padding: 7px 3px; white-space: nowrap; }
+tr.total > * { background: #edf4ed; color: var(--green); font-weight: 700; }
+.support { margin-top: 18px; }
+
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+.panel { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.paneltop { padding: var(--card-padding); }
+.tag { margin-bottom: 8px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.panel.after .tag { color: var(--green); }
+select { width: 100%; min-height: 40px; padding: 7px 6px 7px 10px; border: 1px solid #cad6cd; border-radius: 8px; background: #fff; text-overflow: ellipsis; }
+.frame { aspect-ratio: 1; background: #e6ece6; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.meta { padding: 9px var(--card-padding); color: var(--muted); font-size: 13px; }
+
+#video-savings .sectionhead, #cost .sectionhead { margin-bottom: 12px; }
+#cost { margin-top: clamp(24px, 3.5vw, 38px); padding-top: clamp(18px, 2.5vw, 28px); border-top: 1px solid var(--line); }
+.costgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: var(--grid-gap); }
+.saving { padding: var(--card-padding); border-radius: 12px; background: #e6f0e7; }
+.saving strong { display: block; margin-top: 2px; font-size: clamp(22px, 3vw, 34px); line-height: 1.35; letter-spacing: -.04em; }
+.saving p { margin-top: 5px; }
+.saving hr { margin-block: 14px !important; }
+
+.proposal { padding: var(--card-padding); border-radius: 16px; background: var(--ink); color: #fff; }
+.proposal .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 14px; }
+.proposal .row:first-child { padding-top: 0; }
+.proposal .row + .row, .case-study { border-top: 1px solid #ffffff30; }
+.proposal .row h3, .case-study h4 { font-size: 17px; }
+.proposal strong { font-size: clamp(24px, 3.5vw, 35px); line-height: 1.3; letter-spacing: -.05em; white-space: nowrap; }
+.proposal span { color: #cbded4; font-size: 14px; }
+.proposal p { margin-top: 4px; color: #d5e6dc; font-size: 14px; }
+.case-study { padding-top: 14px; }
+.program-link { display: inline-block; margin-top: 10px; padding: 8px 12px; border: 1px solid var(--green); border-radius: 8px; background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
+.program-link:hover { background: #e6f0e7; }
+
+@media screen and (max-width: 850px) {
+  .work-grid, .costgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (max-width: 540px) {
+  body { font-size: 14px; }
+  .compare { grid-template-columns: minmax(0, 1fr); }
+  .proposal .row { flex-wrap: wrap; row-gap: 4px; }
+  th, td { padding-inline: 5px; }
+}
+@media print {
+  :root { --page-gutter: 0px; --section-space: 18px; --grid-gap: 10px; --card-padding: 10px; }
+  body { background: #fff; font-size: 11pt; }
+  header { display: none; }
+  main { max-width: none; }
+  .sectionhead { margin-bottom: 10px; break-after: avoid; }
+  .work-card, .panel, .costgrid, .proposal, tr { break-inside: avoid; }
+  .work-table { font-size: 9pt; }
+  .work-table th, .work-table td { padding: 4px 3px; }
+  .frame { max-height: 240px; }
+  .proposal, .saving, .track, .track i, .legend i { print-color-adjust: exact; }
+  .program-link::after { content: " (https://lllilill.github.io/subpik/)"; font-size: 9pt; font-weight: 400; }
+}
+</style></head><body>
+<header><div class="nav"><h1 class="brand">업무 성과 및 연봉 제안</h1><button class="printbtn" id="print" type="button">다운로드</button></div></header>
+<main>
+<section class="section workload" id="work"><div class="sectionhead"><div><h2>업무량</h2></div></div><div class="legend"><span><i class="own"></i>본인 진행</span><span><i class="other"></i>본인 미진행</span><span><i class="partial"></i>전체 미확인</span></div><div class="work-grid"><article class="work-card"><h3>웹디자인</h3><p class="muted">랜딩페이지 디자인·개발·배포 · 건</p><div class="chart" aria-hidden="true"><div class="bar-row"><span>7월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:42.857142857142854%"></i></div><span>6</span></div><div class="bar-row"><span>8월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:28.57142857142857%"></i></div><span>4</span></div><div class="bar-row"><span>9월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:42.857142857142854%"></i></div><span>6</span></div><div class="bar-row"><span>10월</span><div class="track"><i class="own" style="--size:14.285714285714285%"></i><i class="other" style="--size:21.428571428571427%"></i></div><span>5</span></div><div class="bar-row"><span>11월</span><div class="track"><i class="own" style="--size:57.14285714285714%"></i><i class="other" style="--size:0%"></i></div><span>8</span></div></div><div class="tablewrap"><table class="work-table" aria-label="웹디자인 월별 건수"><thead><tr><th scope="col">월</th><th scope="col">본인 진행</th><th scope="col">본인 미진행</th><th scope="col">전체</th></tr></thead><tbody><tr><th scope="row">7월</th><td>0</td><td>6</td><td>6</td></tr><tr><th scope="row">8월</th><td>0</td><td>4</td><td>4</td></tr><tr><th scope="row">9월</th><td>0</td><td>6</td><td>6</td></tr><tr><th scope="row">10월</th><td>2</td><td>3</td><td>5</td></tr><tr class="total"><th scope="row">11월</th><td>8</td><td>0</td><td>8</td></tr></tbody></table></div></article>
+<article class="work-card"><h3>카드배너</h3><p class="muted">광고 디자인 및 GIF 제작 · 세트</p><div class="chart" aria-hidden="true"><div class="bar-row"><span>7월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:71.42857142857143%"></i></div><span>10</span></div><div class="bar-row"><span>8월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:100%"></i></div><span>14</span></div><div class="bar-row"><span>9월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:85.71428571428571%"></i></div><span>12</span></div><div class="bar-row"><span>10월</span><div class="track"><i class="own" style="--size:35.714285714285715%"></i><i class="other" style="--size:50%"></i></div><span>12</span></div><div class="bar-row"><span>11월</span><div class="track"><i class="own" style="--size:92.85714285714286%"></i><i class="other" style="--size:0%"></i></div><span>13</span></div></div><div class="tablewrap"><table class="work-table" aria-label="카드배너 월별 건수"><thead><tr><th scope="col">월</th><th scope="col">본인 진행</th><th scope="col">본인 미진행</th><th scope="col">전체</th></tr></thead><tbody><tr><th scope="row">7월</th><td>0</td><td>10</td><td>10</td></tr><tr><th scope="row">8월</th><td>0</td><td>14</td><td>14</td></tr><tr><th scope="row">9월</th><td>0</td><td>12</td><td>12</td></tr><tr><th scope="row">10월</th><td>5</td><td>7</td><td>12</td></tr><tr class="total"><th scope="row">11월</th><td>13</td><td>0</td><td>13</td></tr></tbody></table></div></article>
+<article class="work-card"><h3>영상</h3><p class="muted">대본, 제작·편집 및 수정 · 편</p><div class="chart" aria-hidden="true"><div class="bar-row"><span>7월</span><div class="track partial"><i class="own" style="--size:0%"></i></div><span>미확인</span></div><div class="bar-row"><span>8월</span><div class="track partial"><i class="own" style="--size:0%"></i></div><span>미확인</span></div><div class="bar-row"><span>9월</span><div class="track partial"><i class="own" style="--size:0%"></i></div><span>미확인</span></div><div class="bar-row"><span>10월</span><div class="track partial"><i class="own" style="--size:21.428571428571427%"></i></div><span>3+</span></div><div class="bar-row"><span>11월</span><div class="track partial"><i class="own" style="--size:85.71428571428571%"></i></div><span>12+</span></div></div><div class="tablewrap"><table class="work-table" aria-label="영상 월별 건수"><thead><tr><th scope="col">월</th><th scope="col">본인 진행</th><th scope="col">본인 미진행</th><th scope="col">전체</th></tr></thead><tbody><tr><th scope="row">7월</th><td>0</td><td>미확인</td><td>미확인</td></tr><tr><th scope="row">8월</th><td>0</td><td>미확인</td><td>미확인</td></tr><tr><th scope="row">9월</th><td>0</td><td>미확인</td><td>미확인</td></tr><tr><th scope="row">10월</th><td>3</td><td>미확인</td><td>미확인</td></tr><tr class="total"><th scope="row">11월</th><td>12</td><td>미확인</td><td>미확인</td></tr></tbody></table></div></article></div>
+<div class="tablewrap support"><table><thead><tr><th scope="col">본인 수정·대본 작업</th><th scope="col">10월</th><th scope="col">11월</th></tr></thead><tbody><tr><th scope="row">웹디자인 수정</th><td>6회</td><td>10회</td></tr><tr><th scope="row">카드배너 수정</th><td>3회</td><td>7회</td></tr><tr><th scope="row">영상 대본</th><td>1회</td><td>9회</td></tr><tr><th scope="row">영상 수정</th><td>0회</td><td>6회</td></tr></tbody></table></div></section>
+<section class="section" id="comparison"><div class="sectionhead"><div><h2>제작 품질</h2></div></div><div class="compare"><article class="panel"><div class="paneltop"><div class="tag">입사 전</div><select id="before-select" aria-label="입사 전 카드배너 선택"></select></div><div class="frame"><img id="before-image" alt="입사 전 카드배너" decoding="async"></div><div class="meta" id="before-meta"></div></article><article class="panel after"><div class="paneltop"><div class="tag">입사 후</div><select id="after-select" aria-label="입사 후 카드배너 선택"></select></div><div class="frame"><img id="after-image" alt="입사 후 카드배너" decoding="async"></div><div class="meta" id="after-meta"></div></article></div></section>
+<section class="section" id="other"><div class="sectionhead"><h2>기타 성과</h2></div><div class="subsection" id="video-savings">
+<div class="sectionhead"><h3>영상 자체 제작에 따른 외주비 절감</h3></div>
+<div class="costgrid">
+<div class="tablewrap"><table aria-label="11월 영상 외주비 환산"><thead><tr><th scope="col">산정 항목</th><th scope="col">기준</th></tr></thead><tbody><tr><th scope="row">11월 자체 제작 영상</th><td>12편</td></tr><tr><th scope="row">편당 외주 단가</th><td>15만~20만 원</td></tr></tbody></table></div>
+<div class="saving"><span>11월 외주비 절감 추정액</span><strong>180만~240만 원</strong><p>12편 × 편당 15만~20만 원</p></div>
+</div>
+<div class="tablewrap support"><table aria-label="주 4편 자체 제작 시 외주비 절감 추정액">
+<thead><tr><th scope="col">주 4편 자체 제작 시</th><th scope="col">제작 편수</th><th scope="col">외주비 절감 추정액</th></tr></thead>
+<tbody><tr><th scope="row">주간</th><td>4편</td><td>60만~80만 원</td></tr><tr><th scope="row">월간 (4주 기준)</th><td>16편</td><td>240만~320만 원</td></tr><tr><th scope="row">연간 (52주 기준)</th><td>208편</td><td>3,120만~4,160만 원</td></tr></tbody></table></div>
+<p class="note">영상 품질, 수정 횟수 항목을 제외하고 단순 산정한 금액</p>
+
+</div>
+<div id="cost"><div class="sectionhead"><div><h3>어도비 구독 변경</h3><div class="muted">Photoshop · 할인 없는 All Apps 정가 · 현재 적용 요금 비교</div></div></div><div class="costgrid"><div class="tablewrap"><table><thead><tr><th>구분</th><th>기존 Photoshop</th><th>All Apps 공시 정가</th><th>현재 적용 All Apps</th></tr></thead><tbody><tr><td>월 요금</td><td>34,900원</td><td>87,900원</td><td>17,757원</td></tr><tr><td>첫 3개월</td><td>104,700원</td><td>263,700원</td><td>무료</td></tr><tr><td>이후 9개월</td><td>314,100원</td><td>791,100원</td><td>159,813원</td></tr><tr class="total"><td>첫 1년</td><td>418,800원</td><td>1,054,800원</td><td>159,813원</td></tr></tbody></table></div><div class="saving"><span>All Apps 공시 정가 대비 첫 1년 비용 차이</span><strong>894,987원</strong><p>1,054,800원 − 159,813원</p><hr style="border:0;border-top:1px solid #cad6cd;margin:22px 0"><span>기존 Photoshop 대비 첫 1년 비용 차이</span><strong>258,987원</strong><p>Premiere Pro 등을 포함한 All Apps로 사용 범위 확대</p></div></div></div></section>
+<section class="section salary" id="salary">
+<div class="sectionhead"><div><h2>연봉 제안</h2><div class="muted">세전 연봉 기준</div></div></div>
+<div class="proposal">
+  <div class="row"><h3>현재 연봉</h3><strong>3,120<span>만 원</span></strong></div>
+  <div class="row"><div><h3>동일 업무 진행 시 적정 연봉</h3><p>웹디자인·카드배너·영상 제작과 배포·수정 대응</p></div><strong>4,500<span>만 원</span></strong></div>
+  <div class="row"><div><h3>업무 확대 시 제안 연봉</h3><p>랜딩페이지·카드배너 제작 자동화 프로그램 개발 및 운영, 템플릿 관리와 최종 검수</p></div><strong>5,500<span>만 원</span></strong></div>
+  <div class="case-study"><h4>프로그램 개발에 의한 이전 회사 성과</h4><p>자막 제작 프로그램을 직접 개발해 작업 시간을 기존의 절반 이하로 단축</p><a class="program-link" href="https://lllilill.github.io/subpik/" target="_blank" rel="noopener noreferrer">자막 제작 프로그램 확인</a></div>
+</div>
+</section>
+</main>
+<script>
+const data={"before": [{"name": "광주 중앙공원 롯데캐슬", "src": "assets/before-1.gif", "frames": 4, "seconds": 2.4}, {"name": "양산더스카이힐스테이트", "src": "assets/before-2.gif", "frames": 2, "seconds": 2.0}, {"name": "오산 헤리티지자이", "src": "assets/before-3.gif", "frames": 4, "seconds": 2.4}, {"name": "평택 브레인시티 앤네이처미래도", "src": "assets/before-4.gif", "frames": 2, "seconds": 1.6}], "after": [{"name": "거제 센트레빌 아스테리움", "src": "assets/after-1.gif", "frames": 120, "seconds": 6.0}, {"name": "더샵 여주역더퍼스트", "src": "assets/after-2.gif", "frames": 148, "seconds": 6.0}, {"name": "더샵 일산엘로이 펜트하우스", "src": "assets/after-3.gif", "frames": 144, "seconds": 6.0}, {"name": "문수로 라티에르673", "src": "assets/after-4.gif", "frames": 144, "seconds": 6.0}, {"name": "부산 시민공원 이안", "src": "assets/after-5.gif", "frames": 143, "seconds": 6.0}, {"name": "브레인시티 앤네이처미래도", "src": "assets/after-6.gif", "frames": 120, "seconds": 6.0}, {"name": "순천 한양립스 파크포레", "src": "assets/after-7.gif", "frames": 120, "seconds": 6.0}, {"name": "화성 향남 롯데캐슬 시그니처", "src": "assets/after-8.gif", "frames": 48, "seconds": 3.0}]};
+function chosen(kind){return data[kind][Number(document.getElementById(kind+'-select').value)];}
+function show(kind){const item=chosen(kind);const im=document.getElementById(kind+'-image');im.src=item.src;im.alt=item.name+' · '+(kind==='before'?'입사 전':'입사 후');document.getElementById(kind+'-meta').textContent='800 × 800px · '+item.frames+'프레임 · '+item.seconds+'초';}
+for(const kind of ['before','after']){const sel=document.getElementById(kind+'-select');data[kind].forEach((item,i)=>{const op=document.createElement('option');op.value=i;op.textContent=item.name;sel.append(op)});sel.addEventListener('change',()=>show(kind));}
+function matched(){for(const kind of ['before','after']){document.getElementById(kind+'-select').value=data[kind].findIndex(x=>x.name.includes('브레인시티'));show(kind);}}
+matched();
+document.getElementById('print').addEventListener('click',()=>window.print());
+</script></body></html>
