@@ -104,6 +104,8 @@ select { width: 100%; min-height: 40px; padding: 7px 6px 7px 10px; border: 1px s
   .proposal, .saving, .track, .track i, .legend i { print-color-adjust: exact; }
   .program-link::after { content: " (https://lllilill.github.io/subpik/)"; font-size: 9pt; font-weight: 400; }
 }
+.proposal-headline { max-width: 34ch; font-size: clamp(21px, 3vw, 31px); line-height: 1.4; font-weight: 700; letter-spacing: -.04em; text-wrap: balance; }
+.proposal-headline + .case-study { margin-top: 24px; padding-top: 18px; }
 </style></head><body>
 <header><div class="nav"><h1 class="brand">업무 성과 및 업무 확대 제안</h1><button class="printbtn" id="print" type="button">다운로드</button></div></header>
 <main>
@@ -128,7 +130,7 @@ select { width: 100%; min-height: 40px; padding: 7px 6px 7px 10px; border: 1px s
 <section class="section" id="work-expansion">
   <div class="sectionhead"><h2>업무 확대 제안</h2></div>
   <div class="proposal">
-    <p>프로그램 개발 및 운영으로 내부 작업 시스템 개선</p>
+    <h3 class="proposal-headline">프로그램 개발 및 운영으로 내부 작업 시스템 개선</h3>
     <div class="case-study"><h3>프로그램 개발에 의한 이전 회사 성과</h3><p>자막 제작 프로그램을 직접 개발해 작업 시간을 기존의 절반 이하로 단축</p><a class="program-link" href="https://lllilill.github.io/subpik/" target="_blank" rel="noopener noreferrer">자막 제작 프로그램 확인</a></div>
   </div>
 </section>
