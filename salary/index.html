@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>업무 성과와 역할 확대 · 연봉 제안</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>업무 성과 및 업무 확대 제안</title>
 <style>
 :root {
   --ink: #162d2a;
@@ -77,14 +77,11 @@ select { width: 100%; min-height: 40px; padding: 7px 6px 7px 10px; border: 1px s
 .saving hr { margin-block: 14px !important; }
 
 .proposal { padding: var(--card-padding); border-radius: 16px; background: var(--ink); color: #fff; }
-.proposal .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 14px; }
-.proposal .row:first-child { padding-top: 0; }
-.proposal .row + .row, .case-study { border-top: 1px solid #ffffff30; }
-.proposal .row h3, .case-study h4 { font-size: 17px; }
-.proposal strong { font-size: clamp(24px, 3.5vw, 35px); line-height: 1.3; letter-spacing: -.05em; white-space: nowrap; }
-.proposal span { color: #cbded4; font-size: 14px; }
 .proposal p { margin-top: 4px; color: #d5e6dc; font-size: 14px; }
-.case-study { padding-top: 14px; }
+.case-study { margin-top: 18px; padding-top: 14px; border-top: 1px solid #ffffff30; }
+.case-study h3 { font-size: 17px; }
+.system-plan ol { margin: 12px 0; padding-inline-start: 1.5em; }
+.system-plan li + li { margin-top: 9px; }
 .program-link { display: inline-block; margin-top: 10px; padding: 8px 12px; border: 1px solid var(--green); border-radius: 8px; background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; }
 .program-link:hover { background: #e6f0e7; }
 
@@ -94,7 +91,6 @@ select { width: 100%; min-height: 40px; padding: 7px 6px 7px 10px; border: 1px s
 @media screen and (max-width: 540px) {
   body { font-size: 14px; }
   .compare { grid-template-columns: minmax(0, 1fr); }
-  .proposal .row { flex-wrap: wrap; row-gap: 4px; }
   th, td { padding-inline: 5px; }
 }
 @media print {
@@ -111,7 +107,7 @@ select { width: 100%; min-height: 40px; padding: 7px 6px 7px 10px; border: 1px s
   .program-link::after { content: " (https://lllilill.github.io/subpik/)"; font-size: 9pt; font-weight: 400; }
 }
 </style></head><body>
-<header><div class="nav"><h1 class="brand">업무 성과 및 연봉 제안</h1><button class="printbtn" id="print" type="button">다운로드</button></div></header>
+<header><div class="nav"><h1 class="brand">업무 성과 및 업무 확대 제안</h1><button class="printbtn" id="print" type="button">다운로드</button></div></header>
 <main>
 <section class="section workload" id="work"><div class="sectionhead"><div><h2>업무량</h2></div></div><div class="legend"><span><i class="own"></i>본인 진행</span><span><i class="other"></i>본인 미진행</span><span><i class="partial"></i>전체 미확인</span></div><div class="work-grid"><article class="work-card"><h3>웹디자인</h3><p class="muted">랜딩페이지 디자인·개발·배포 · 건</p><div class="chart" aria-hidden="true"><div class="bar-row"><span>7월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:42.857142857142854%"></i></div><span>6</span></div><div class="bar-row"><span>8월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:28.57142857142857%"></i></div><span>4</span></div><div class="bar-row"><span>9월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:42.857142857142854%"></i></div><span>6</span></div><div class="bar-row"><span>10월</span><div class="track"><i class="own" style="--size:14.285714285714285%"></i><i class="other" style="--size:21.428571428571427%"></i></div><span>5</span></div><div class="bar-row"><span>11월</span><div class="track"><i class="own" style="--size:57.14285714285714%"></i><i class="other" style="--size:0%"></i></div><span>8</span></div></div><div class="tablewrap"><table class="work-table" aria-label="웹디자인 월별 건수"><thead><tr><th scope="col">월</th><th scope="col">본인 진행</th><th scope="col">본인 미진행</th><th scope="col">전체</th></tr></thead><tbody><tr><th scope="row">7월</th><td>0</td><td>6</td><td>6</td></tr><tr><th scope="row">8월</th><td>0</td><td>4</td><td>4</td></tr><tr><th scope="row">9월</th><td>0</td><td>6</td><td>6</td></tr><tr><th scope="row">10월</th><td>2</td><td>3</td><td>5</td></tr><tr class="total"><th scope="row">11월</th><td>8</td><td>0</td><td>8</td></tr></tbody></table></div></article>
 <article class="work-card"><h3>카드배너</h3><p class="muted">광고 디자인 및 GIF 제작 · 세트</p><div class="chart" aria-hidden="true"><div class="bar-row"><span>7월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:71.42857142857143%"></i></div><span>10</span></div><div class="bar-row"><span>8월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:100%"></i></div><span>14</span></div><div class="bar-row"><span>9월</span><div class="track"><i class="own" style="--size:0%"></i><i class="other" style="--size:85.71428571428571%"></i></div><span>12</span></div><div class="bar-row"><span>10월</span><div class="track"><i class="own" style="--size:35.714285714285715%"></i><i class="other" style="--size:50%"></i></div><span>12</span></div><div class="bar-row"><span>11월</span><div class="track"><i class="own" style="--size:92.85714285714286%"></i><i class="other" style="--size:0%"></i></div><span>13</span></div></div><div class="tablewrap"><table class="work-table" aria-label="카드배너 월별 건수"><thead><tr><th scope="col">월</th><th scope="col">본인 진행</th><th scope="col">본인 미진행</th><th scope="col">전체</th></tr></thead><tbody><tr><th scope="row">7월</th><td>0</td><td>10</td><td>10</td></tr><tr><th scope="row">8월</th><td>0</td><td>14</td><td>14</td></tr><tr><th scope="row">9월</th><td>0</td><td>12</td><td>12</td></tr><tr><th scope="row">10월</th><td>5</td><td>7</td><td>12</td></tr><tr class="total"><th scope="row">11월</th><td>13</td><td>0</td><td>13</td></tr></tbody></table></div></article>
@@ -131,14 +127,21 @@ select { width: 100%; min-height: 40px; padding: 7px 6px 7px 10px; border: 1px s
 
 </div>
 <div id="cost"><div class="sectionhead"><div><h3>어도비 구독 변경</h3><div class="muted">Photoshop · 할인 없는 All Apps 정가 · 현재 적용 요금 비교</div></div></div><div class="costgrid"><div class="tablewrap"><table><thead><tr><th>구분</th><th>기존 Photoshop</th><th>All Apps 공시 정가</th><th>현재 적용 All Apps</th></tr></thead><tbody><tr><td>월 요금</td><td>34,900원</td><td>87,900원</td><td>17,757원</td></tr><tr><td>첫 3개월</td><td>104,700원</td><td>263,700원</td><td>무료</td></tr><tr><td>이후 9개월</td><td>314,100원</td><td>791,100원</td><td>159,813원</td></tr><tr class="total"><td>첫 1년</td><td>418,800원</td><td>1,054,800원</td><td>159,813원</td></tr></tbody></table></div><div class="saving"><span>All Apps 공시 정가 대비 첫 1년 비용 차이</span><strong>894,987원</strong><p>1,054,800원 − 159,813원</p><hr style="border:0;border-top:1px solid #cad6cd;margin:22px 0"><span>기존 Photoshop 대비 첫 1년 비용 차이</span><strong>258,987원</strong><p>Premiere Pro 등을 포함한 All Apps로 사용 범위 확대</p></div></div></div></section>
-<section class="section salary" id="salary">
-<div class="sectionhead"><div><h2>연봉 제안</h2><div class="muted">세전 연봉 기준</div></div></div>
-<div class="proposal">
-  <div class="row"><h3>현재 연봉</h3><strong>3,120<span>만 원</span></strong></div>
-  <div class="row"><div><h3>동일 업무 진행 시 적정 연봉</h3><p>웹디자인·카드배너·영상 제작과 배포·수정 대응</p></div><strong>4,500<span>만 원</span></strong></div>
-  <div class="row"><div><h3>업무 확대 시 제안 연봉</h3><p>랜딩페이지·카드배너 제작 자동화 프로그램 개발 및 운영, 템플릿 관리와 최종 검수</p></div><strong>5,500<span>만 원</span></strong></div>
-  <div class="case-study"><h4>프로그램 개발에 의한 이전 회사 성과</h4><p>자막 제작 프로그램을 직접 개발해 작업 시간을 기존의 절반 이하로 단축</p><a class="program-link" href="https://lllilill.github.io/subpik/" target="_blank" rel="noopener noreferrer">자막 제작 프로그램 확인</a></div>
-</div>
+<section class="section" id="work-expansion">
+  <div class="sectionhead"><h2>업무 확대 제안</h2></div>
+  <div class="proposal">
+    <div class="system-plan">
+      <h3>시스템 개선 방향 제안</h3>
+      <p>랜딩페이지와 카드배너의 반복 제작 과정을 표준화해, 공통 자료를 한 번 입력하면 결과물별 초안을 만들 수 있도록 제작 프로그램을 개발합니다.</p>
+      <ol>
+        <li><strong>입력과 템플릿 표준화</strong><p>프로젝트명, 핵심 혜택, 이미지, 문의 정보 등 공통 항목을 한 곳에서 관리하고 승인된 랜딩페이지와 카드배너 템플릿에 반영합니다.</p></li>
+        <li><strong>초안 생성과 게시 전 검수</strong><p>템플릿별 초안을 만들고 필수 항목 누락과 링크 오류를 확인합니다. 광고 문구, 디자인 완성도, 모바일 화면은 담당자가 검수하고 승인한 뒤 게시합니다.</p></li>
+        <li><strong>시범 적용과 운영 개선</strong><p>대표 프로젝트에 먼저 적용해 기존 방식과 제작·검수 시간, 수정 횟수를 비교합니다. 결과를 바탕으로 적용 범위를 넓히고 템플릿 변경 이력과 오류 대응 절차를 관리합니다.</p></li>
+      </ol>
+      <p>확대 업무 범위는 프로그램 개발·배포·운영과 템플릿 관리, 최종 검수입니다.</p>
+    </div>
+    <div class="case-study"><h3>프로그램 개발에 의한 이전 회사 성과</h3><p>자막 제작 프로그램을 직접 개발해 작업 시간을 기존의 절반 이하로 단축</p><a class="program-link" href="https://lllilill.github.io/subpik/" target="_blank" rel="noopener noreferrer">자막 제작 프로그램 확인</a></div>
+  </div>
 </section>
 </main>
 <script>
